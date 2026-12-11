@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathMix Pro v3 — Trộn Đề Toán THPT Trần Văn Dư - TP Đà Nẵng (Chuẩn Bộ GD&ĐT)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #3b82f6;
+    --accent: #0f766e;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --success: #15803d;
+    --warning: #b45309;
+    --danger: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  header h1 { margin: 0; font-size: 1.3rem; letter-spacing: 0.3px; }
+  header p { margin: 2px 0 0; font-size: 0.84rem; color: #cbd5e1; }
+  .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .container {
+    max-width: 1460px;
+    margin: 20px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 1024px) {
+    .container { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 16px 18px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    margin-bottom: 14px;
+  }
+  .panel h2 {
+    margin: 0 0 10px;
+    font-size: 0.98rem;
+    color: var(--primary);
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dropzone {
+    border: 2px dashed #93c5fd;
+    background: #eff6ff;
+    border-radius: 10px;
+    padding: 18px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--primary);
+    background: #dbeafe;
+  }
+  .dropzone strong { display: block; color: var(--primary); font-size: 0.95rem; margin-bottom: 3px; }
+  .dropzone span { font-size: 0.8rem; color: var(--muted); }
+  .form-row { margin-bottom: 10px; }
+  .form-row label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 3px; color: #334155; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 0.88rem;
+    background: #fff;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 2px rgba(59,130,246,0.15); }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    margin-bottom: 6px;
+    cursor: pointer;
+  }
+  .check-item input { width: 15px; height: 15px; accent-color: var(--primary); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.15s;
+    width: 100%;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: #1e40af; }
+  .btn-success { background: var(--accent); color: #fff; }
+  .btn-success:hover { background: #115e59; }
+  .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+  .btn-outline:hover { background: #eff6ff; }
+  .btn-sm { padding: 6px 10px; font-size: 0.82rem; width: auto; }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 2px solid #e2e8f0;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .tab {
+    padding: 8px 14px;
+    border-radius: 8px 8px 0 0;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    background: #e2e8f0;
+    color: #475569;
+    border: none;
+  }
+  .tab.active {
+    background: var(--primary);
+    color: #fff;
+  }
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 9px;
+    text-align: center;
+  }
+  .stat-box .num { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+  .stat-box .lbl { font-size: 0.78rem; color: var(--muted); }
+  .q-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+  }
+  .tag {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.76rem;
+  }
+  .tag-tn { background: #dbeafe; color: #1e40af; }
+  .tag-ds { background: #dcfce7; color: #166534; }
+  .tag-tln { background: #fef3c7; color: #92400e; }
+  .tag-tl { background: #f3e8ff; color: #6b21a8; }
+  .q-body { font-family: 'Times New Roman', serif; font-size: 1.05rem; }
+  .q-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 16px;
+    margin-top: 6px;
+    font-family: 'Times New Roman', serif;
+    font-size: 1.02rem;
+  }
+  .opt-correct { color: #b91c1c; font-weight: bold; text-decoration: underline; }
+  .a4-preview-wrapper {
+    background: #525659;
+    padding: 24px;
+    border-radius: 8px;
+    max-height: 780px;
+    overflow-y: auto;
+  }
+  .a4-page {
+    background: #fff;
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 20px;
+    padding: 18mm 15mm 18mm 20mm;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.35;
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .a4-body-content { flex: 1; }
+  .a4-footer-bar {
+    margin-top: 24px;
+    padding-top: 6px;
+    border-top: 1px dashed #cbd5e1;
+    text-align: center;
+    font-size: 11pt;
+    font-style: italic;
+  }
+  .a4-page table { border-collapse: collapse; margin: 4px auto; }
+  .a4-page td, .a4-page th { border: 1px solid #000; padding: 3px 8px; text-align: center; }
+  .a4-page .no-border td { border: none !important; vertical-align: top; }
+  .a4-page img, .q-card img { max-width: 100%; height: auto; display: inline-block; vertical-align: middle; }
+  .katex { font-size: 1.05em !important; }
+  .log-box {
+    background: #0f172a;
+    color: #38bdf8;
+    font-family: Consolas, monospace;
+    font-size: 0.78rem;
+    padding: 9px 11px;
+    border-radius: 8px;
+    max-height: 120px;
+    overflow-y: auto;
+    margin-top: 10px;
+  }
+  .ans-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .ans-table th, .ans-table td { border: 1px solid #cbd5e1; padding: 6px 10px; text-align: center; }
+  .ans-table th { background: #1e3a8a; color: #fff; }
+  .note-box {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 7px 10px;
+    font-size: 0.8rem;
+    color: #78350f;
+    border-radius: 4px;
+    margin-top: 8px;
+  }
+  @media print {
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea { position: absolute; left: 0; top: 0; width: 100%; background: #fff; padding: 0; }
+    .a4-page { box-shadow: none; margin: 0; page-break-after: always; }
+    .a4-footer-bar { border-top: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>📐 MathMix Pro — Trộn Đề Toán Chuẩn Bộ GD&ĐT (Cấu Trúc 2025)</h1>
+    <p>Sở GD&ĐT TP Đà Nẵng • Trường THPT Trần Văn Dư • Hiển thị & Bảo toàn 100% Công thức Toán, Hình vẽ, Bảng biến thiên</p>
+  </div>
+  <div class="badge">TN • Đúng/Sai • Trả Lời Ngắn • Tự Luận</div>
+</header>
+
+<div class="container">
+  <!-- LEFT SIDEBAR: CONTROLS -->
+  <div>
+    <div class="panel">
+      <h2>1. Tải Đề Gốc (Word .docx hoặc PDF)</h2>
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+        <strong>📂 Nhấn chọn hoặc kéo thả file đề gốc vào đây</strong>
+        <span>Hỗ trợ: File Word (.docx) chứa công thức Equation (OMML), MathType, LaTeX, hình ảnh, bảng biểu & file PDF.</span>
+        <input type="file" id="fileInput" accept=".docx,.pdf" style="display:none">
+      </div>
+      <div id="fileInfo" style="margin-top:6px; font-size:0.84rem; color:var(--accent); font-weight:600;"></div>
+      <div class="note-box">
+        <b>Quy ước nhận diện đáp án gốc:</b> Phần I gạch chân/tô đỏ chữ cái đúng (<u><b>A.</b></u>); Phần II gạch chân/tô đỏ ý Đúng (<u><b>a)</b></u>); Phần III ghi cuối câu <code>[ĐS: 4]</code>.
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>2. Thông Tin Tiêu Đề & Chân Trang Đề Thi</h2>
+      <label class="check-item">
+        <input type="checkbox" id="overrideHeader" checked>
+        <b>Tự động tạo / chuẩn hóa khung tiêu đề chuẩn theo cấu hình dưới:</b>
+      </label>
+
+      <div class="grid-2 form-row">
+        <div>
+          <label>Cơ quan chủ quản (Trái)</label>
+          <input type="text" id="hdrDept" value="SỞ GIÁO DỤC VÀ ĐÀO TẠO TP ĐÀ NẴNG">
+        </div>
+        <div>
+          <label>Tên trường (Trái)</label>
+          <input type="text" id="hdrSchool" value="TRƯỜNG THPT TRẦN VĂN DƯ">
+        </div>
+      </div>
+
+      <div class="grid-2 form-row">
+        <div>
+          <label>Loại đề (Trái)</label>
+          <input type="text" id="hdrOfficial" value="ĐỀ CHÍNH THỨC">
+        </div>
+        <div>
+          <label>Số trang ghi trên đề (Trái)</label>
+          <input type="text" id="hdrPages" value="02" title="VD: 02, 03, 04...">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Tên kỳ kiểm tra (Phải)</label>
+        <input type="text" id="hdrExamTitle" value="ĐỀ KIỂM TRA CUỐI KỲ I" placeholder="VD: ĐỀ KIỂM TRA GIỮA KỲ I, ĐỀ KIỂM TRA THƯỜNG XUYÊN...">
+      </div>
+
+      <div class="grid-2 form-row">
+        <div>
+          <label>Môn & Lớp (Phải)</label>
+          <input type="text" id="hdrSubjectClass" value="MÔN: TOÁN - LỚP 12">
+        </div>
+        <div>
+          <label>Năm học (Tự động năm thực)</label>
+          <input type="text" id="hdrSchoolYear" value="">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>Thời gian làm bài (Phải, ngay trên Mã đề)</label>
+        <input type="text" id="hdrDuration" value="Thời gian làm bài: 90 phút, không kể thời gian phát đề">
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>3. Cấu Hình Mã Đề (4 Số / Tự Nhập) & Định Dạng</h2>
+      <div class="grid-2 form-row">
+        <div>
+          <label>Số lượng mã đề</label>
+          <input type="number" id="numVersions" value="4" min="1" max="24" onchange="toggleCustomCodeInput()">
+        </div>
+        <div>
+          <label>Kiểu đánh mã đề (4 chữ số)</label>
+          <select id="codePattern" onchange="toggleCustomCodeInput()">
+            <option value="0101" selected>0101, 0102, 0103, 0104...</option>
+            <option value="1001">1001, 1002, 1003, 1004...</option>
+            <option value="rand4">Ngẫu nhiên 4 số (VD: 1204, 3589...)</option>
+            <option value="custom">Tự nhập danh sách mã đề...</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row" id="customCodesRow" style="display:none;">
+        <label>Nhập các mã đề (cách nhau bằng dấu phẩy)</label>
+        <input type="text" id="customCodesInput" value="0101, 0202, 0303, 0404" placeholder="VD: 1201, 1202, 1203, 1204">
+      </div>
+
+      <div class="grid-3 form-row">
+        <div>
+          <label>Cỡ chữ (pt)</label>
+          <select id="fontSize">
+            <option value="12" selected>12 pt</option>
+            <option value="13">13 pt</option>
+            <option value="11">11 pt</option>
+          </select>
+        </div>
+        <div>
+          <label>Lề Trái / Phải</label>
+          <input type="text" id="marginLR" value="2.0 / 1.5" title="Lề trái / Lề phải (cm)">
+        </div>
+        <div>
+          <label>Lề Trên / Dưới</label>
+          <input type="text" id="marginTB" value="1.8 / 1.8" title="Lề trên / Lề dưới (cm)">
+        </div>
+      </div>
+
+      <label class="check-item"><input type="checkbox" id="mixP1Q" checked> <b>Phần I (TN):</b> Đảo câu hỏi & phương án A, B, C, D</label>
+      <label class="check-item"><input type="checkbox" id="mixP2Q" checked> <b>Phần II (Đúng/Sai):</b> Đảo câu hỏi & các ý a), b), c), d)</label>
+      <label class="check-item"><input type="checkbox" id="mixP3Q" checked> <b>Phần III (Trả lời ngắn):</b> Đảo thứ tự câu hỏi</label>
+      <label class="check-item"><input type="checkbox" id="mixP4Q"> <b>Phần IV (Tự luận):</b> Đảo thứ tự câu hỏi</label>
+      <label class="check-item"><input type="checkbox" id="enforceFont" checked> Chuẩn hóa font <b>Times New Roman</b> & xóa tô màu đáp án gốc</label>
+
+      <div style="margin-top:12px; display:flex; flex-direction:column; gap:8px;">
+        <button class="btn btn-primary" onclick="generateExams()">⚡ Tiến Hành Đảo Đề & Tạo Mã Đề</button>
+        <div class="grid-2">
+          <button class="btn btn-success" id="btnExportZip" onclick="exportAllWordZip()" disabled>📦 Tải Trọn Bộ Word (.ZIP)</button>
+          <button class="btn btn-outline" id="btnExportPdf" onclick="printCurrentPreview()" disabled>🖨️ Xuất / In PDF Chuẩn A4</button>
+        </div>
+      </div>
+      <div class="log-box" id="logBox">Sẵn sàng. Hệ thống hỗ trợ đầy đủ OMML Equation, MathType, LaTeX & hình vẽ.</div>
+    </div>
+  </div>
+
+  <!-- RIGHT CONTENT: PREVIEW & INSPECTION -->
+  <div>
+    <div class="panel">
+      <div class="stats-bar">
+        <div class="stat-box"><div class="num" id="statP1">0</div><div class="lbl">Phần I (TN)</div></div>
+        <div class="stat-box"><div class="num" id="statP2">0</div><div class="lbl">Phần II (Đúng/Sai)</div></div>
+        <div class="stat-box"><div class="num" id="statP3">0</div><div class="lbl">Phần III (TL Ngắn)</div></div>
+        <div class="stat-box"><div class="num" id="statP4">0</div><div class="lbl">Phần IV (Tự Luận)</div></div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('tabStructure', this)">🔍 Cấu Trúc Đề Đã Nhận Diện</button>
+        <button class="tab" onclick="switchTab('tabPreview', this)">📄 Xem Trước Bản In A4 (Chuẩn BGD)</button>
+        <button class="tab" onclick="switchTab('tabAnswers', this)">🔑 Bảng Đáp Án Các Mã Đề</button>
+      </div>
+
+      <!-- TAB 1: PARSED STRUCTURE -->
+      <div id="tabStructure">
+        <p style="color:var(--muted); font-size:0.9rem;">Tải file đề gốc ở cột bên trái để hệ thống phân tích tự động 4 phần thi, công thức toán, hình ảnh và đáp án gốc.</p>
+      </div>
+
+      <!-- TAB 2: A4 PREVIEW -->
+      <div id="tabPreview" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <div>
+            <label style="font-weight:600; font-size:0.9rem;">Chọn mã đề xem trước: </label>
+            <select id="previewCodeSelect" style="width:auto; display:inline-block;" onchange="renderA4Preview()"></select>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" onclick="downloadSingleDocx()">⬇️ Tải riêng file Word mã đề này</button>
+            <button class="btn btn-primary btn-sm" onclick="printCurrentPreview()">🖨️ Lưu thành PDF</button>
+          </div>
+        </div>
+        <div class="a4-preview-wrapper" id="printArea">
+          <div class="a4-page" id="a4Content">
+            <div class="a4-body-content" id="a4BodyContent">
+              <p style="text-align:center; color:#64748b; margin-top:120px;">Chưa có dữ liệu đề thi. Hãy tải file đề gốc và bấm "Tiến Hành Đảo Đề".</p>
+            </div>
+            <div class="a4-footer-bar" id="a4FooterContent">Trang 1/2 - Mã đề 0101</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ANSWER KEYS -->
+      <div id="tabAnswers" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span style="font-size:0.9rem; color:var(--muted);">Bảng đáp án tổng hợp tự động cập nhật theo vị trí mới của từng mã đề.</span>
+          <button class="btn btn-success btn-sm" onclick="downloadAnswerWord()">⬇️ Tải File Word Đáp Án (.docx)</button>
+        </div>
+        <div id="answerTableContainer" style="overflow-x:auto;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== AUTO REAL SCHOOL YEAR ====================
+(function initRealSchoolYear() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth() + 1;
+  const startYear = month >= 8 ? year : year - 1;
+  const endYear = startYear + 1;
+  document.getElementById('hdrSchoolYear').value = `NĂM HỌC ${startYear} - ${endYear}`;
+})();
+
+function toggleCustomCodeInput() {
+  const pattern = document.getElementById('codePattern').value;
+  document.getElementById('customCodesRow').style.display = (pattern === 'custom') ? 'block' : 'none';
+}
+
+// ==================== GLOBAL STATE ====================
+let originalZip = null;
+let originalDocXml = null;
+let mediaFiles = {}; // relId -> dataURL
+let parsedExam = {
+  headerNodes: [],
+  studentInfoNode: null,
+  parts: {
+    P1: { headerNodes: [], questions: [] },
+    P2: { headerNodes: [], questions: [] },
+    P3: { headerNodes: [], questions: [] },
+    P4: { headerNodes: [], questions: [] }
+  },
+  footerNodes: [],
+  isPdfFallback: false
+};
+let generatedVersions = [];
+
+const W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+const M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math";
+const R_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+const A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main";
+const V_NS = "urn:schemas-microsoft-com:vml";
+
+function log(msg) {
+  const box = document.getElementById('logBox');
+  const time = new Date().toLocaleTimeString('vi-VN');
+  box.innerHTML += `<div>[${time}] ${msg}</div>`;
+  box.scrollTop = box.scrollHeight;
+}
+
+function switchTab(tabId, btn) {
+  ['tabStructure', 'tabPreview', 'tabAnswers'].forEach(id => {
+    document.getElementById(id).style.display = (id === tabId) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function triggerKatexRender(element) {
+  if (typeof renderMathInElement === 'function' && element) {
+    renderMathInElement(element, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\(', right: '\\)', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+// ==================== DRAG & DROP ====================
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('fileInput');
+
+dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('dragover'); });
+dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+dropzone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropzone.classList.remove('dragover');
+  if (e.dataTransfer.files.length) handleFileUpload(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', e => {
+  if (e.target.files.length) handleFileUpload(e.target.files[0]);
+});
+
+async function handleFileUpload(file) {
+  document.getElementById('fileInfo').textContent = `📄 Đã tải: ${file.name} (${(file.size/1024).toFixed(1)} KB)`;
+  log(`Đang đọc file "${file.name}"...`);
+
+  if (file.name.toLowerCase().endsWith('.docx')) {
+    await parseDocxFile(file);
+  } else if (file.name.toLowerCase().endsWith('.pdf')) {
+    await parsePdfFile(file);
+  } else {
+    alert("Vui lòng chọn file Word (.docx) hoặc PDF (.pdf).");
+  }
+}
+
+// ==================== OPENXML PARSER (.DOCX) ====================
+function getNodeText(node) {
+  let text = "";
+  const walker = document.createTreeWalker(node, NodeFilter.SHOW_ELEMENT, null);
+  let curr;
+  while (curr = walker.nextNode()) {
+    if (curr.localName === 't') text += curr.textContent;
+    else if (curr.localName === 'tab') text += "\t";
+    else if (curr.localName === 'br') text += "\n";
+  }
+  return text;
+}
+
+function hasAnswerFormatting(runNode) {
+  const rPr = runNode.getElementsByTagNameNS(W_NS, 'rPr')[0];
+  if (!rPr) return false;
+  const u = rPr.getElementsByTagNameNS(W_NS, 'u')[0];
+  if (u && u.getAttribute('w:val') !== 'none') return true;
+  const color = rPr.getElementsByTagNameNS(W_NS, 'color')[0];
+  if (color) {
+    const val = (color.getAttribute('w:val') || '').toUpperCase();
+    if (val && val !== '000000' && val !== 'AUTO' && val !== 'FFFFFF') return true;
+  }
+  const highlight = rPr.getElementsByTagNameNS(W_NS, 'highlight')[0];
+  if (highlight && highlight.getAttribute('w:val') !== 'none') return true;
+  return false;
+}
+
+async function parseDocxFile(file) {
+  const arrayBuffer = await file.arrayBuffer();
+  originalZip = await JSZip.loadAsync(arrayBuffer);
+  const docXmlStr = await originalZip.file("word/document.xml").async("string");
+  const parser = new DOMParser();
+  originalDocXml = parser.parseFromString(docXmlStr, "application/xml");
+
+  mediaFiles = {};
+  const relsFile = originalZip.file("word/_rels/document.xml.rels");
+  if (relsFile) {
+    const relsStr = await relsFile.async("string");
+    const relsDoc = parser.parseFromString(relsStr, "application/xml");
+    const rels = relsDoc.getElementsByTagName("Relationship");
+    for (let rel of rels) {
+      const id = rel.getAttribute("Id");
+      const target = rel.getAttribute("Target");
+      if (target && (target.startsWith("media/") || target.startsWith("/word/media/"))) {
+        const cleanPath = target.startsWith("/") ? target.slice(1) : "word/" + target;
+        const imgZipObj = originalZip.file(cleanPath);
+        if (imgZipObj) {
+          const base64 = await imgZipObj.async("base64");
+          const ext = target.split('.').pop().toLowerCase();
+          const mimeMap = {
+            png: 'image/png',
+            jpg: 'image/jpeg',
+            jpeg: 'image/jpeg',
+            gif: 'image/gif',
+            svg: 'image/svg+xml',
+            wmf: 'image/x-wmf',
+            emf: 'image/x-emf'
+          };
+          const mime = mimeMap[ext] || 'image/png';
+          mediaFiles[id] = `data:${mime};base64,${base64}`;
+        }
+      }
+    }
+  }
+
+  analyzeWordBody(originalDocXml);
+}
+
+function analyzeWordBody(xmlDoc) {
+  const body = xmlDoc.getElementsByTagNameNS(W_NS, "body")[0];
+  const children = Array.from(body.childNodes).filter(n => n.nodeType === 1 && n.localName !== 'sectPr');
+
+  parsedExam = {
+    headerNodes: [],
+    studentInfoNode: null,
+    parts: {
+      P1: { headerNodes: [], questions: [] },
+      P2: { headerNodes: [], questions: [] },
+      P3: { headerNodes: [], questions: [] },
+      P4: { headerNodes: [], questions: [] }
+    },
+    footerNodes: [],
+    isPdfFallback: false
+  };
+
+  let currentPart = null;
+  let currentQuestion = null;
+
+  const rePart1 = /^PHẦN\s*(I|1)\b/i;
+  const rePart2 = /^PHẦN\s*(II|2)\b/i;
+  const rePart3 = /^PHẦN\s*(III|3)\b/i;
+  const rePart4 = /^PHẦN\s*(IV|4)\b/i;
+  const reQuestion = /^(Câu|Bài)\s*\d+\s*[\.\:\)]/i;
+  const reEnd = /^-+\s*HẾT\s*-+/i;
+
+  for (let node of children) {
+    const txt = getNodeText(node).trim();
+
+    if (reEnd.test(txt)) {
+      if (currentQuestion && currentPart) {
+        finalizeQuestion(currentPart, currentQuestion);
+        currentQuestion = null;
+      }
+      parsedExam.footerNodes.push(node.cloneNode(true));
+      continue;
+    }
+
+    if (rePart1.test(txt)) {
+      if (currentQuestion && currentPart) finalizeQuestion(currentPart, currentQuestion);
+      currentQuestion = null;
+      currentPart = 'P1';
+      parsedExam.parts.P1.headerNodes.push(node.cloneNode(true));
+      continue;
+    }
+    if (rePart2.test(txt)) {
+      if (currentQuestion && currentPart) finalizeQuestion(currentPart, currentQuestion);
+      currentQuestion = null;
+      currentPart = 'P2';
+      parsedExam.parts.P2.headerNodes.push(node.cloneNode(true));
+      continue;
+    }
+    if (rePart3.test(txt)) {
+      if (currentQuestion && currentPart) finalizeQuestion(currentPart, currentQuestion);
+      currentQuestion = null;
+      currentPart = 'P3';
+      parsedExam.parts.P3.headerNodes.push(node.cloneNode(true));
+      continue;
+    }
+    if (rePart4.test(txt)) {
+      if (currentQuestion && currentPart) finalizeQuestion(currentPart, currentQuestion);
+      currentQuestion = null;
+      currentPart = 'P4';
+      parsedExam.parts.P4.headerNodes.push(node.cloneNode(true));
+      continue;
+    }
+
+    if (!currentPart) {
+      if (reQuestion.test(txt)) {
+        currentPart = 'P1';
+      } else {
+        if (/Họ và tên thí sinh/i.test(txt)) {
+          parsedExam.studentInfoNode = node.cloneNode(true);
+        }
+        parsedExam.headerNodes.push(node.cloneNode(true));
+        continue;
+      }
+    }
+
+    if (reQuestion.test(txt)) {
+      if (currentQuestion) finalizeQuestion(currentPart, currentQuestion);
+      currentQuestion = {
+        rawNodes: [node.cloneNode(true)],
+        stemNodes: [],
+        options: [],
+        shortAnswer: ""
+      };
+    } else {
+      if (currentQuestion) {
+        currentQuestion.rawNodes.push(node.cloneNode(true));
+      } else {
+        parsedExam.parts[currentPart].headerNodes.push(node.cloneNode(true));
+      }
+    }
+  }
+
+  if (currentQuestion && currentPart) {
+    finalizeQuestion(currentPart, currentQuestion);
+  }
+
+  updateStatsAndStructureUI();
+  log(`Phân tích xong: Phần I (${parsedExam.parts.P1.questions.length} câu), Phần II (${parsedExam.parts.P2.questions.length} câu), Phần III (${parsedExam.parts.P3.questions.length} câu), Phần IV (${parsedExam.parts.P4.questions.length} câu).`);
+}
+
+function finalizeQuestion(partKey, q) {
+  if (partKey === 'P1') {
+    parseMultipleChoiceOptions(q);
+  } else if (partKey === 'P2') {
+    parseTrueFalseOptions(q);
+  } else if (partKey === 'P3') {
+    q.stemNodes = q.rawNodes.map(n => n.cloneNode(true));
+    for (let node of q.stemNodes) {
+      const fullTxt = getNodeText(node);
+      const match = fullTxt.match(/\[ĐS\s*:\s*([^\]]+)\]/i);
+      if (match) q.shortAnswer = match[1].trim();
+    }
+  } else {
+    q.stemNodes = q.rawNodes.map(n => n.cloneNode(true));
+  }
+  parsedExam.parts[partKey].questions.push(q);
+}
+
+function parseMultipleChoiceOptions(q) {
+  let foundOptions = false;
+  let currentOpt = null;
+
+  for (let node of q.rawNodes) {
+    if (node.localName !== 'p') {
+      if (!foundOptions) q.stemNodes.push(node.cloneNode(true));
+      else if (currentOpt) currentOpt.extraNodes.push(node.cloneNode(true));
+      continue;
+    }
+
+    const pText = getNodeText(node);
+    const matches = [...pText.matchAll(/(?:^|\t|\s{2,})([A-D])\s*[\.\)]/g)];
+
+    if (matches.length === 0) {
+      if (!foundOptions) q.stemNodes.push(node.cloneNode(true));
+      else if (currentOpt) currentOpt.extraNodes.push(node.cloneNode(true));
+    } else if (matches.length === 1 && /^\s*[A-D]\s*[\.\)]/.test(pText)) {
+      foundOptions = true;
+      const letter = matches[0][1].toUpperCase();
+      const isCorr = checkParagraphOptionCorrect(node, letter);
+      const isFixed = /cả\s*(a|ba|bốn|3|4)|tất cả\s*(các)?\s*(phương án|mệnh đề|đáp án)/i.test(pText);
+      currentOpt = {
+        origLetter: letter,
+        inlineRuns: extractRunsAfterLabel(node, letter),
+        extraNodes: [],
+        isCorrect: isCorr,
+        isFixed: isFixed
+      };
+      q.options.push(currentOpt);
+    } else {
+      foundOptions = true;
+      const splitOpts = splitInlineRunsByOptions(node);
+      for (let so of splitOpts) {
+        q.options.push(so);
+        currentOpt = so;
+      }
+    }
+  }
+}
+
+function checkParagraphOptionCorrect(pNode, letter) {
+  const runs = Array.from(pNode.getElementsByTagNameNS(W_NS, 'r'));
+  for (let r of runs) {
+    const t = getNodeText(r).trim();
+    if (t.startsWith(letter) && hasAnswerFormatting(r)) return true;
+  }
+  return false;
+}
+
+function extractRunsAfterLabel(pNode, letter) {
+  const children = Array.from(pNode.childNodes).filter(n => n.nodeType === 1 && n.localName !== 'pPr');
+  let stripped = false;
+  const result = [];
+  for (let ch of children) {
+    const clone = ch.cloneNode(true);
+    if (!stripped && clone.localName === 'r') {
+      const tNodes = clone.getElementsByTagNameNS(W_NS, 't');
+      for (let t of tNodes) {
+        const m = t.textContent.match(/^\s*[A-D]\s*[\.\)]\s*/);
+        if (m) {
+          t.textContent = t.textContent.slice(m[0].length);
+          stripped = true;
+          break;
+        } else if (t.textContent.trim() === letter) {
+          t.textContent = "";
+        } else if (!stripped && /^\s*[\.\)]\s*/.test(t.textContent)) {
+          t.textContent = t.textContent.replace(/^\s*[\.\)]\s*/, '');
+          stripped = true;
+          break;
+        }
+      }
+    }
+    result.push(clone);
+  }
+  return result;
+}
+
+function splitInlineRunsByOptions(pNode) {
+  const children = Array.from(pNode.childNodes).filter(n => n.nodeType === 1 && n.localName !== 'pPr');
+  const buckets = [];
+  let curr = null;
+
+  for (let ch of children) {
+    if (ch.localName === 'r') {
+      const txt = getNodeText(ch);
+      const m = txt.match(/^\s*([A-D])\s*[\.\)]\s*(.*)$/s);
+      if (m) {
+        const letter = m[1].toUpperCase();
+        curr = {
+          origLetter: letter,
+          inlineRuns: [],
+          extraNodes: [],
+          isCorrect: hasAnswerFormatting(ch),
+          isFixed: false
+        };
+        buckets.push(curr);
+        if (m[2].trim().length > 0) {
+          const rClone = ch.cloneNode(true);
+          const tFirst = rClone.getElementsByTagNameNS(W_NS, 't')[0];
+          if (tFirst) tFirst.textContent = m[2];
+          curr.inlineRuns.push(rClone);
+        }
+        continue;
+      }
+      const mOnlyLetter = txt.match(/^\s*([A-D])\s*[\.\)]?\s*$/);
+      if (mOnlyLetter && (txt.includes('.') || txt.includes(')'))) {
+        curr = {
+          origLetter: mOnlyLetter[1].toUpperCase(),
+          inlineRuns: [],
+          extraNodes: [],
+          isCorrect: hasAnswerFormatting(ch),
+          isFixed: false
+        };
+        buckets.push(curr);
+        continue;
+      }
+      if (ch.getElementsByTagNameNS(W_NS, 'tab').length > 0 && txt.trim() === '') {
+        continue;
+      }
+    }
+    if (curr) curr.inlineRuns.push(ch.cloneNode(true));
+  }
+
+  for (let b of buckets) {
+    const combinedTxt = b.inlineRuns.map(n => getNodeText(n)).join('');
+    if (/cả\s*(a|ba|bốn|3|4)|tất cả\s*(các)?\s*(phương án|mệnh đề|đáp án)/i.test(combinedTxt)) {
+      b.isFixed = true;
+    }
+  }
+  return buckets;
+}
+
+function parseTrueFalseOptions(q) {
+  let foundSub = false;
+  let currentSub = null;
+  for (let node of q.rawNodes) {
+    const txt = getNodeText(node).trim();
+    const m = txt.match(/^([a-d])\s*[\)\.]\s*/i);
+    if (node.localName === 'p' && m) {
+      foundSub = true;
+      const letter = m[1].toLowerCase();
+      const isTrue = checkParagraphOptionCorrect(node, letter) || checkParagraphOptionCorrect(node, letter + ")");
+      currentSub = {
+        origLetter: letter,
+        inlineRuns: extractRunsAfterSubLabel(node, letter),
+        extraNodes: [],
+        isTrue: isTrue
+      };
+      q.options.push(currentSub);
+    } else {
+      if (!foundSub) q.stemNodes.push(node.cloneNode(true));
+      else if (currentSub) currentSub.extraNodes.push(node.cloneNode(true));
+    }
+  }
+}
+
+function extractRunsAfterSubLabel(pNode, letter) {
+  const children = Array.from(pNode.childNodes).filter(n => n.nodeType === 1 && n.localName !== 'pPr');
+  let stripped = false;
+  const result = [];
+  for (let ch of children) {
+    const clone = ch.cloneNode(true);
+    if (!stripped && clone.localName === 'r') {
+      const tNodes = clone.getElementsByTagNameNS(W_NS, 't');
+      for (let t of tNodes) {
+        const m = t.textContent.match(/^\s*[a-d]\s*[\)\.]\s*/i);
+        if (m) {
+          t.textContent = t.textContent.slice(m[0].length);
+          stripped = true;
+          break;
+        }
+      }
+    }
+    result.push(clone);
+  }
+  return result;
+}
+
+// ==================== PDF FALLBACK PARSER ====================
+async function parsePdfFile(file) {
+  log("Đang trích xuất văn bản từ file PDF...");
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const arrayBuffer = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+  let fullText = "";
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const page = await pdf.getPage(i);
+    const content = await page.getTextContent();
+    const lines = [];
+    let lastY = null;
+    let line = "";
+    for (let item of content.items) {
+      if (lastY !== null && Math.abs(item.transform[5] - lastY) > 5) {
+        lines.push(line.trim());
+        line = "";
+      }
+      line += item.str + " ";
+      lastY = item.transform[5];
+    }
+    if (line.trim()) lines.push(line.trim());
+    fullText += lines.join("\n") + "\n";
+  }
+
+  const doc = document.implementation.createDocument(W_NS, "w:document", null);
+  const body = doc.createElementNS(W_NS, "w:body");
+  doc.documentElement.appendChild(body);
+
+  for (let rawLine of fullText.split("\n")) {
+    const trimmed = rawLine.trim();
+    if (!trimmed) continue;
+    const p = doc.createElementNS(W_NS, "w:p");
+    const r = doc.createElementNS(W_NS, "w:r");
+    const t = doc.createElementNS(W_NS, "w:t");
+    t.textContent = trimmed;
+    r.appendChild(t);
+    p.appendChild(r);
+    body.appendChild(p);
+  }
+
+  originalZip = null;
+  originalDocXml = doc;
+  analyzeWordBody(doc);
+  parsedExam.isPdfFallback = true;
+}
+
+// ==================== COMPLETE OMML-TO-LATEX & HTML RENDERER ====================
+function xmlNodesToHtml(nodes) {
+  return nodes.map(n => xmlNodeToHtml(n)).join('');
+}
+
+function xmlNodeToHtml(node) {
+  if (!node || node.nodeType !== 1) return '';
+  if (node.localName === 'p') {
+    const pPr = node.getElementsByTagNameNS(W_NS, 'pPr')[0];
+    let align = 'left';
+    if (pPr) {
+      const jc = pPr.getElementsByTagNameNS(W_NS, 'jc')[0];
+      if (jc) {
+        const v = jc.getAttribute('w:val');
+        if (v === 'center') align = 'center';
+        else if (v === 'right') align = 'right';
+        else if (v === 'both') align = 'justify';
+      }
+    }
+    const inner = Array.from(node.childNodes).map(c => xmlInlineToHtml(c)).join('');
+    return `<p style="margin: 3px 0; text-align:${align};">${inner || '&nbsp;'}</p>`;
+  }
+  if (node.localName === 'tbl') {
+    const borders = node.getElementsByTagNameNS(W_NS, 'tblBorders')[0];
+    const isNoBorder = borders && borders.innerHTML.includes('w:val="none"');
+    let html = `<table class="${isNoBorder ? 'no-border' : ''}" style="width:100%;">`;
+    const rows = Array.from(node.getElementsByTagNameNS(W_NS, 'tr'));
+    for (let tr of rows) {
+      html += '<tr>';
+      const cells = Array.from(tr.getElementsByTagNameNS(W_NS, 'tc'));
+      for (let tc of cells) {
+        const cellInner = Array.from(tc.childNodes).map(c => xmlNodeToHtml(c)).join('');
+        html += `<td>${cellInner}</td>`;
+      }
+      html += '</tr>';
+    }
+    html += '</table>';
+    return html;
+  }
+  if (node.localName === 'sdt') {
+    const sdtContent = node.getElementsByTagNameNS(W_NS, 'sdtContent')[0];
+    return sdtContent ? xmlNodesToHtml(Array.from(sdtContent.childNodes)) : '';
+  }
+  return xmlInlineToHtml(node);
+}
+
+function findEmbeddedImageSrc(containerNode) {
+  // 1. Modern DrawingML (<a:blip r:embed="...">)
+  const blips = containerNode.getElementsByTagNameNS(A_NS, 'blip');
+  if (blips.length > 0) {
+    const embedId = blips[0].getAttributeNS(R_NS, 'embed') || blips[0].getAttribute('r:embed');
+    if (embedId && mediaFiles[embedId]) return mediaFiles[embedId];
+  }
+  // 2. Legacy VML / MathType OLE Equation preview (<v:imagedata r:id="...">)
+  const imgData = containerNode.getElementsByTagNameNS(V_NS, 'imagedata');
+  if (imgData.length > 0) {
+    const relId = imgData[0].getAttributeNS(R_NS, 'id') || imgData[0].getAttribute('r:id');
+    if (relId && mediaFiles[relId]) return mediaFiles[relId];
+  }
+  // 3. Fallback attribute scan
+  const allElems = containerNode.getElementsByTagName('*');
+  for (let el of allElems) {
+    const rEmbed = el.getAttribute('r:embed') || el.getAttribute('r:id');
+    if (rEmbed && mediaFiles[rEmbed]) return mediaFiles[rEmbed];
+  }
+  return null;
+}
+
+function xmlInlineToHtml(node) {
+  if (!node || node.nodeType !== 1) return '';
+
+  // Handle Office AlternateContent wrapper
+  if (node.localName === 'AlternateContent') {
+    const choice = Array.from(node.childNodes).find(c => c.localName === 'Choice');
+    const fallback = Array.from(node.childNodes).find(c => c.localName === 'Fallback');
+    const target = fallback || choice;
+    return target ? Array.from(target.childNodes).map(c => xmlInlineToHtml(c)).join('') : '';
+  }
+
+  // Handle <w:r>
+  if (node.localName === 'r') {
+    let html = '';
+    for (let c of node.childNodes) {
+      if (c.nodeType !== 1) continue;
+      if (c.localName === 't') {
+        html += escapeHtml(c.textContent);
+      } else if (c.localName === 'tab') {
+        html += '&emsp;&emsp;';
+      } else if (c.localName === 'br') {
+        html += '<br>';
+      } else if (c.localName === 'sym') {
+        const charCode = c.getAttribute('w:char');
+        if (charCode) html += `&#x${charCode};`;
+      } else if (c.localName === 'drawing' || c.localName === 'pict' || c.localName === 'object' || c.localName === 'AlternateContent') {
+        const imgSrc = findEmbeddedImageSrc(c);
+        if (imgSrc) {
+          html += `<img src="${imgSrc}" alt="Công thức / Hình minh họa">`;
+        } else if (c.localName === 'AlternateContent') {
+          html += xmlInlineToHtml(c);
+        }
+      }
+    }
+    const rPr = node.getElementsByTagNameNS(W_NS, 'rPr')[0];
+    if (rPr && html) {
+      if (rPr.getElementsByTagNameNS(W_NS, 'b').length) html = `<b>${html}</b>`;
+      if (rPr.getElementsByTagNameNS(W_NS, 'i').length) html = `<i>${html}</i>`;
+      const u = rPr.getElementsByTagNameNS(W_NS, 'u')[0];
+      if (u && u.getAttribute('w:val') !== 'none') html = `<u>${html}</u>`;
+      const vert = rPr.getElementsByTagNameNS(W_NS, 'vertAlign')[0];
+      if (vert) {
+        const v = vert.getAttribute('w:val');
+        if (v === 'superscript') html = `<sup>${html}</sup>`;
+        if (v === 'subscript') html = `<sub>${html}</sub>`;
+      }
+    }
+    return html;
+  }
+
+  // Handle Word Native Equation (<m:oMathPara> or <m:oMath>) -> Convert to LaTeX & render via KaTeX!
+  if (node.localName === 'oMathPara') {
+    const oMaths = Array.from(node.getElementsByTagNameNS(M_NS, 'oMath'));
+    return oMaths.map(om => renderOmathWithKatex(om, true)).join('');
+  }
+  if (node.localName === 'oMath') {
+    return renderOmathWithKatex(node, false);
+  }
+
+  // Handle smartTag / hyperlink / ins wrappers
+  if (['smartTag', 'hyperlink', 'ins', 'fldSimple'].includes(node.localName)) {
+    return Array.from(node.childNodes).map(c => xmlInlineToHtml(c)).join('');
+  }
+
+  return '';
+}
+
+function renderOmathWithKatex(omathNode, isDisplay) {
+  const latex = ommlToLatex(omathNode).trim();
+  if (!latex) return '';
+  if (typeof katex !== 'undefined') {
+    try {
+      return katex.renderToString(latex, {
+        throwOnError: false,
+        displayMode: isDisplay
+      });
+    } catch (e) {
+      return `<span style="font-family:'Cambria Math','Times New Roman',serif;">${escapeHtml(latex)}</span>`;
+    }
+  }
+  return isDisplay ? `$$${escapeHtml(latex)}$$` : `$${escapeHtml(latex)}$`;
+}
+
+// Comprehensive OpenXML Math (OMML) -> LaTeX translator
+function ommlToLatex(node) {
+  if (!node || node.nodeType !== 1) return '';
+  const name = node.localName;
+
+  const childByLocal = (parent, localName) =>
+    Array.from(parent.childNodes).find(c => c.nodeType === 1 && c.localName === localName);
+
+  const childrenTex = (parent) =>
+    Array.from(parent.childNodes).map(c => ommlToLatex(c)).join('');
+
+  switch (name) {
+    case 'oMath':
+    case 'oMathPara':
+    case 'e':
+    case 'num':
+    case 'den':
+    case 'sup':
+    case 'sub':
+    case 'deg':
+    case 'lim':
+      return childrenTex(node);
+
+    case 'r': {
+      // Math run <m:r>
+      let txt = '';
+      for (let c of node.childNodes) {
+        if (c.localName === 't') txt += c.textContent;
+      }
+      return mapMathUnicodeToLatex(txt);
+    }
+
+    case 't':
+      return mapMathUnicodeToLatex(node.textContent);
+
+    case 'f': {
+      // Fraction
+      const fPr = childByLocal(node, 'fPr');
+      const typeEl = fPr ? childByLocal(fPr, 'type') : null;
+      const fType = typeEl ? typeEl.getAttribute('m:val') : 'bar';
+      const num = ommlToLatex(childByLocal(node, 'num'));
+      const den = ommlToLatex(childByLocal(node, 'den'));
+      if (fType === 'noBar') return `{${num} \\choose ${den}}`;
+      return `\\frac{${num}}{${den}}`;
+    }
+
+    case 'rad': {
+      // Radical / Square root / N-th root
+      const deg = childByLocal(node, 'deg');
+      const degTex = deg ? ommlToLatex(deg).trim() : '';
+      const eTex = ommlToLatex(childByLocal(node, 'e'));
+      if (degTex) return `\\sqrt[${degTex}]{${eTex}}`;
+      return `\\sqrt{${eTex}}`;
+    }
+
+    case 'sSup': {
+      const eTex = ommlToLatex(childByLocal(node, 'e'));
+      const supTex = ommlToLatex(childByLocal(node, 'sup'));
+      return `{${eTex}}^{${supTex}}`;
+    }
+
+    case 'sSub': {
+      const eTex = ommlToLatex(childByLocal(node, 'e'));
+      const subTex = ommlToLatex(childByLocal(node, 'sub'));
+      return `{${eTex}}_{${subTex}}`;
+    }
+
+    case 'sSubSup': {
+      const eTex = ommlToLatex(childByLocal(node, 'e'));
+      const subTex = ommlToLatex(childByLocal(node, 'sub'));
+      const supTex = ommlToLatex(childByLocal(node, 'sup'));
+      return `{${eTex}}_{${subTex}}^{${supTex}}`;
+    }
+
+    case 'sPre': {
+      const subTex = ommlToLatex(childByLocal(node, 'sub'));
+      const supTex = ommlToLatex(childByLocal(node, 'sup'));
+      const eTex = ommlToLatex(childByLocal(node, 'e'));
+      return `{}_{${subTex}}^{${supTex}}{${eTex}}`;
+    }
+
+    case 'nary': {
+      // Integral, Sum, Product
+      const naryPr = childByLocal(node, 'naryPr');
+      const chrEl = naryPr ? childByLocal(naryPr, 'chr') : null;
+      const chr = chrEl ? chrEl.getAttribute('m:val') : '∫';
+      let op = '\\int';
+      if (chr === '∑') op = '\\sum';
+      else if (chr === '∏') op = '\\prod';
+      else if (chr === '∬') op = '\\iint';
+      else if (chr === '∮') op = '\\oint';
+      else if (chr === '⋃') op = '\\bigcup';
+      else if (chr === '⋂') op = '\\bigcap';
+
+      const sub = childByLocal(node, 'sub');
+      const sup = childByLocal(node, 'sup');
+      const e = childByLocal(node, 'e');
+      const subTex = sub ? ommlToLatex(sub).trim() : '';
+      const supTex = sup ? ommlToLatex(sup).trim() : '';
+      const eTex = e ? ommlToLatex(e) : '';
+
+      let res = op;
+      if (subTex) res += `_{${subTex}}`;
+      if (supTex) res += `^{${supTex}}`;
+      return `${res} ${eTex}`;
+    }
+
+    case 'limLow': {
+      const eTex = ommlToLatex(childByLocal(node, 'e')).trim();
+      const limTex = ommlToLatex(childByLocal(node, 'lim')).trim();
+      const funcName = eTex === 'lim' ? '\\lim' : `\\operatorname{${eTex}}`;
+      return `${funcName}_{${limTex}} `;
+    }
+
+    case 'limUpp': {
+      const eTex = ommlToLatex(childByLocal(node, 'e')).trim();
+      const limTex = ommlToLatex(childByLocal(node, 'lim')).trim();
+      return `\\overset{${limTex}}{${eTex}}`;
+    }
+
+    case 'd': {
+      // Delimiters: (), [], {}, ||, systems of equations
+      const dPr = childByLocal(node, 'dPr');
+      const begChrEl = dPr ? childByLocal(dPr, 'begChr') : null;
+      const endChrEl = dPr ? childByLocal(dPr, 'endChr') : null;
+      const sepChrEl = dPr ? childByLocal(dPr, 'sepChr') : null;
+      const beg = begChrEl ? begChrEl.getAttribute('m:val') : '(';
+      const end = endChrEl ? endChrEl.getAttribute('m:val') : ')';
+      const sep = sepChrEl ? sepChrEl.getAttribute('m:val') : ',';
+
+      const mapDelim = (ch, isLeft) => {
+        if (!ch || ch === '') return '.';
+        if (ch === '{') return '\\{';
+        if (ch === '}') return '\\}';
+        if (ch === '|') return '|';
+        if (ch === '‖') return '\\|';
+        if (ch === '⟨') return '\\langle';
+        if (ch === '⟩') return '\\rangle';
+        return ch;
+      };
+
+      const es = Array.from(node.childNodes).filter(c => c.localName === 'e');
+      const inner = es.map(el => ommlToLatex(el)).join(` ${sep} `);
+      return `\\left${mapDelim(beg, true)} ${inner} \\right${mapDelim(end, false)}`;
+    }
+
+    case 'acc': {
+      // Accent: vector arrow, hat, bar
+      const accPr = childByLocal(node, 'accPr');
+      const chrEl = accPr ? childByLocal(accPr, 'chr') : null;
+      const chr = chrEl ? chrEl.getAttribute('m:val') : '\u20D7';
+      const eTex = ommlToLatex(childByLocal(node, 'e'));
+      if (chr === '\u0302' || chr === '^') return `\\widehat{${eTex}}`;
+      if (chr === '\u0304' || chr === '\u0305' || chr === '¯') return `\\overline{${eTex}}`;
+      if (chr === '\u0303' || chr === '~') return `\\widetilde{${eTex}}`;
+      return `\\vec{${eTex}}`;
+    }
+
+    case 'bar': {
+      const eTex = ommlToLatex(childByLocal(node, 'e'));
+      return `\\overline{${eTex}}`;
+    }
+
+    case 'func': {
+      const fName = ommlToLatex(childByLocal(node, 'fName')).trim();
+      const eTex = ommlToLatex(childByLocal(node, 'e'));
+      const knownFuncs = ['sin', 'cos', 'tan', 'cot', 'log', 'ln', 'arcsin', 'arccos', 'arctan', 'max', 'min', 'lim'];
+      const cleanName = knownFuncs.includes(fName) ? `\\${fName}` : `\\operatorname{${fName}}`;
+      return `${cleanName} ${eTex}`;
+    }
+
+    case 'eqArr': {
+      const es = Array.from(node.childNodes).filter(c => c.localName === 'e');
+      const lines = es.map(el => ommlToLatex(el)).join(' \\\\ ');
+      return `\\begin{aligned} ${lines} \\end{aligned}`;
+    }
+
+    case 'm': {
+      // Matrix
+      const mrs = Array.from(node.childNodes).filter(c => c.localName === 'mr');
+      const rowsTex = mrs.map(mr => {
+        const cells = Array.from(mr.childNodes).filter(c => c.localName === 'e');
+        return cells.map(c => ommlToLatex(c)).join(' & ');
+      }).join(' \\\\ ');
+      return `\\begin{matrix} ${rowsTex} \\end{matrix}`;
+    }
+
+    case 'box':
+    case 'borderBox':
+    case 'groupChr':
+    case 'phant':
+      return childrenTex(node);
+
+    default:
+      return childrenTex(node);
+  }
+}
+
+function mapMathUnicodeToLatex(str) {
+  return str
+    .replace(/∞/g, '\\infty ')
+    .replace(/ℝ/g, '\\mathbb{R}')
+    .replace(/ℕ/g, '\\mathbb{N}')
+    .replace(/ℤ/g, '\\mathbb{Z}')
+    .replace(/ℚ/g, '\\mathbb{Q}')
+    .replace(/ℂ/g, '\\mathbb{C}')
+    .replace(/≤/g, '\\le ')
+    .replace(/≥/g, '\\ge ')
+    .replace(/≠/g, '\\ne ')
+    .replace(/≈/g, '\\approx ')
+    .replace(/±/g, '\\pm ')
+    .replace(/∓/g, '\\mp ')
+    .replace(/×/g, '\\times ')
+    .replace(/÷/g, '\\div ')
+    .replace(/⋅/g, '\\cdot ')
+    .replace(/→/g, '\\to ')
+    .replace(/⇒/g, '\\Rightarrow ')
+    .replace(/⇔/g, '\\Leftrightarrow ')
+    .replace(/∈/g, '\\in ')
+    .replace(/∉/g, '\\notin ')
+    .replace(/⊂/g, '\\subset ')
+    .replace(/⊆/g, '\\subseteq ')
+    .replace(/∪/g, '\\cup ')
+    .replace(/∩/g, '\\cap ')
+    .replace(/∅/g, '\\emptyset ')
+    .replace(/∀/g, '\\forall ')
+    .replace(/∃/g, '\\exists ')
+    .replace(/⊥/g, '\\perp ')
+    .replace(/∥/g, '\\parallel ')
+    .replace(/∠/g, '\\widehat{} ')
+    .replace(/△/g, '\\triangle ')
+    .replace(/α/g, '\\alpha ')
+    .replace(/β/g, '\\beta ')
+    .replace(/γ/g, '\\gamma ')
+    .replace(/δ/g, '\\delta ')
+    .replace(/Δ/g, '\\Delta ')
+    .replace(/ε/g, '\\varepsilon ')
+    .replace(/θ/g, '\\theta ')
+    .replace(/λ/g, '\\lambda ')
+    .replace(/μ/g, '\\mu ')
+    .replace(/π/g, '\\pi ')
+    .replace(/σ/g, '\\sigma ')
+    .replace(/φ/g, '\\varphi ')
+    .replace(/ω/g, '\\omega ')
+    .replace(/Ω/g, '\\Omega ');
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// ==================== UPDATE UI AFTER PARSING ====================
+function updateStatsAndStructureUI() {
+  document.getElementById('statP1').textContent = parsedExam.parts.P1.questions.length;
+  document.getElementById('statP2').textContent = parsedExam.parts.P2.questions.length;
+  document.getElementById('statP3').textContent = parsedExam.parts.P3.questions.length;
+  document.getElementById('statP4').textContent = parsedExam.parts.P4.questions.length;
+
+  const container = document.getElementById('tabStructure');
+  let html = '';
+
+  const sections = [
+    { key: 'P1', title: 'PHẦN I. Trắc nghiệm nhiều phương án lựa chọn', tag: 'tag-tn', label: 'TN 4 lựa chọn' },
+    { key: 'P2', title: 'PHẦN II. Trắc nghiệm Đúng / Sai', tag: 'tag-ds', label: 'Đúng / Sai (a,b,c,d)' },
+    { key: 'P3', title: 'PHẦN III. Trắc nghiệm Trả lời ngắn', tag: 'tag-tln', label: 'Trả lời ngắn' },
+    { key: 'P4', title: 'PHẦN IV. Tự luận', tag: 'tag-tl', label: 'Tự luận' }
+  ];
+
+  for (let sec of sections) {
+    const qs = parsedExam.parts[sec.key].questions;
+    if (!qs.length) continue;
+    html += `<h3 style="color:var(--primary); margin:14px 0 8px; font-size:0.98rem;">${sec.title} (${qs.length} câu)</h3>`;
+    qs.forEach((q, idx) => {
+      html += `<div class="q-card">
+        <div class="q-header">
+          <span class="tag ${sec.tag}">${sec.label} • Câu gốc #${idx+1}</span>
+          <span style="color:var(--muted); font-size:0.8rem;">
+            ${sec.key === 'P1' ? `Đáp án gốc: <b style="color:#b91c1c">${q.options.find(o=>o.isCorrect)?.origLetter || 'Chưa đánh dấu'}</b>` : ''}
+            ${sec.key === 'P2' ? `Ý đúng: <b style="color:#15803d">${q.options.map(o=>`${o.origLetter.toUpperCase()}:${o.isTrue?'Đ':'S'}`).join(' | ')}</b>` : ''}
+            ${sec.key === 'P3' ? `Đáp số: <b style="color:#b45309">${q.shortAnswer || 'Chưa có [ĐS:...]'}</b>` : ''}
+          </span>
+        </div>
+        <div class="q-body">${xmlNodesToHtml(q.stemNodes)}</div>`;
+      if (sec.key === 'P1' || sec.key === 'P2') {
+        html += `<div class="q-opts">`;
+        q.options.forEach(o => {
+          const isC = sec.key === 'P1' ? o.isCorrect : o.isTrue;
+          const prefix = sec.key === 'P1' ? `${o.origLetter}. ` : `${o.origLetter}) `;
+          const inner = o.inlineRuns.map(r => xmlInlineToHtml(r)).join('');
+          html += `<div class="${isC ? 'opt-correct' : ''}">${prefix}${inner} ${o.isFixed ? '<span style="font-size:0.75rem;color:#0f766e;">[Khóa vị trí]</span>' : ''}</div>`;
+        });
+        html += `</div>`;
+      }
+      html += `</div>`;
+    });
+  }
+
+  container.innerHTML = html || '<p>Không tìm thấy câu hỏi nào theo định dạng "Câu 1.", "Câu 2."...</p>';
+  triggerKatexRender(container);
+}
+
+// ==================== 4-DIGIT & CUSTOM EXAM CODES ====================
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function generateExamCodes(count, pattern) {
+  if (pattern === 'custom') {
+    const raw = document.getElementById('customCodesInput').value;
+    const list = raw.split(/[,;\s]+/).map(s => s.trim()).filter(Boolean);
+    if (list.length > 0) return list;
+  }
+  const codes = [];
+  if (pattern === '0101') {
+    for (let i = 0; i < count; i++) codes.push(String(101 + i).padStart(4, '0'));
+  } else if (pattern === '1001') {
+    for (let i = 0; i < count; i++) codes.push(String(1001 + i));
+  } else {
+    while (codes.length < count) {
+      const rnd = String(Math.floor(1001 + Math.random() * 8998));
+      if (!codes.includes(rnd)) codes.push(rnd);
+    }
+  }
+  return codes;
+}
+
+function generateExams() {
+  const totalQ = parsedExam.parts.P1.questions.length + parsedExam.parts.P2.questions.length +
+                 parsedExam.parts.P3.questions.length + parsedExam.parts.P4.questions.length;
+  if (totalQ === 0) {
+    alert("Vui lòng tải lên file đề gốc trước khi đảo đề!");
+    return;
+  }
+
+  const numVersions = parseInt(document.getElementById('numVersions').value) || 4;
+  const codePattern = document.getElementById('codePattern').value;
+  const codes = generateExamCodes(numVersions, codePattern);
+
+  const mixP1 = document.getElementById('mixP1Q').checked;
+  const mixP2 = document.getElementById('mixP2Q').checked;
+  const mixP3 = document.getElementById('mixP3Q').checked;
+  const mixP4 = document.getElementById('mixP4Q').checked;
+
+  generatedVersions = [];
+
+  for (let code of codes) {
+    const answerKey = { P1: [], P2: [], P3: [] };
+
+    // 1. Phần I
+    let p1Qs = parsedExam.parts.P1.questions.map(q => cloneQuestionObj(q));
+    if (mixP1) p1Qs = shuffleArray(p1Qs);
+    p1Qs.forEach((q, qIdx) => {
+      if (mixP1 && q.options.length === 4) {
+        const movableIndices = [];
+        const movableOpts = [];
+        q.options.forEach((opt, i) => {
+          if (!opt.isFixed) {
+            movableIndices.push(i);
+            movableOpts.push(opt);
+          }
+        });
+        const shuffledMovable = shuffleArray(movableOpts);
+        movableIndices.forEach((origPos, mIdx) => {
+          q.options[origPos] = shuffledMovable[mIdx];
+        });
+      }
+      const letters = ['A', 'B', 'C', 'D'];
+      let corrLetter = '?';
+      q.options.forEach((opt, oIdx) => {
+        opt.newLetter = letters[oIdx] || opt.origLetter;
+        if (opt.isCorrect) corrLetter = opt.newLetter;
+      });
+      answerKey.P1.push({ qNum: qIdx + 1, ans: corrLetter });
+    });
+
+    // 2. Phần II
+    let p2Qs = parsedExam.parts.P2.questions.map(q => cloneQuestionObj(q));
+    if (mixP2) p2Qs = shuffleArray(p2Qs);
+    p2Qs.forEach((q, qIdx) => {
+      if (mixP2 && q.options.length > 1) {
+        q.options = shuffleArray(q.options);
+      }
+      const subLetters = ['a', 'b', 'c', 'd'];
+      const subAns = [];
+      q.options.forEach((opt, oIdx) => {
+        opt.newLetter = subLetters[oIdx] || opt.origLetter;
+        subAns.push(`${opt.newLetter}-${opt.isTrue ? 'Đ' : 'S'}`);
+      });
+      answerKey.P2.push({ qNum: qIdx + 1, ans: subAns.join(' ') });
+    });
+
+    // 3. Phần III
+    let p3Qs = parsedExam.parts.P3.questions.map(q => cloneQuestionObj(q));
+    if (mixP3) p3Qs = shuffleArray(p3Qs);
+    p3Qs.forEach((q, qIdx) => {
+      answerKey.P3.push({ qNum: qIdx + 1, ans: q.shortAnswer || '—' });
+    });
+
+    // 4. Phần IV
+    let p4Qs = parsedExam.parts.P4.questions.map(q => cloneQuestionObj(q));
+    if (mixP4) p4Qs = shuffleArray(p4Qs);
+
+    const versionParts = { P1: p1Qs, P2: p2Qs, P3: p3Qs, P4: p4Qs };
+    const built = buildShuffledDocxXmlAndFooter(code, versionParts);
+
+    generatedVersions.push({
+      code,
+      parts: versionParts,
+      answerKey,
+      xmlString: built.documentXml,
+      footerXmlString: built.footerXml
+    });
+  }
+
+  const sel = document.getElementById('previewCodeSelect');
+  sel.innerHTML = generatedVersions.map((v, i) => `<option value="${i}">Mã đề ${v.code}</option>`).join('');
+
+  document.getElementById('btnExportZip').disabled = false;
+  document.getElementById('btnExportPdf').disabled = false;
+
+  renderA4Preview();
+  renderAnswerTable();
+  switchTab('tabPreview', document.querySelectorAll('.tab')[1]);
+  log(`✅ Đã tạo thành công ${generatedVersions.length} mã đề (${codes.join(', ')}) với đầy đủ công thức Toán & tiêu đề chuẩn!`);
+}
+
+function cloneQuestionObj(q) {
+  return {
+    stemNodes: q.stemNodes.map(n => n.cloneNode(true)),
+    options: q.options.map(o => ({
+      origLetter: o.origLetter,
+      newLetter: o.origLetter,
+      inlineRuns: o.inlineRuns.map(r => r.cloneNode(true)),
+      extraNodes: o.extraNodes.map(n => n.cloneNode(true)),
+      isCorrect: o.isCorrect,
+      isFixed: o.isFixed,
+      isTrue: o.isTrue
+    })),
+    shortAnswer: q.shortAnswer
+  };
+}
+
+// ==================== BUILD STANDARD BGD / TRAN VAN DU HEADER TABLE ====================
+function createStandardHeaderTableXml(xmlDoc, examCode) {
+  const dept = document.getElementById('hdrDept').value.trim();
+  const school = document.getElementById('hdrSchool').value.trim();
+  const official = document.getElementById('hdrOfficial').value.trim();
+  const pages = document.getElementById('hdrPages').value.trim();
+  const examTitle = document.getElementById('hdrExamTitle').value.trim();
+  const subjectClass = document.getElementById('hdrSubjectClass').value.trim();
+  const schoolYear = document.getElementById('hdrSchoolYear').value.trim();
+  const duration = document.getElementById('hdrDuration').value.trim();
+
+  const tbl = xmlDoc.createElementNS(W_NS, "w:tbl");
+  const tblPr = xmlDoc.createElementNS(W_NS, "w:tblPr");
+  const tblW = xmlDoc.createElementNS(W_NS, "w:tblW");
+  tblW.setAttribute("w:w", "5000");
+  tblW.setAttribute("w:type", "pct");
+  tblPr.appendChild(tblW);
+
+  const borders = xmlDoc.createElementNS(W_NS, "w:tblBorders");
+  ["top", "left", "bottom", "right", "insideH", "insideV"].forEach(side => {
+    const b = xmlDoc.createElementNS(W_NS, `w:${side}`);
+    b.setAttribute("w:val", "none");
+    borders.appendChild(b);
+  });
+  tblPr.appendChild(borders);
+  tbl.appendChild(tblPr);
+
+  const tr = xmlDoc.createElementNS(W_NS, "w:tr");
+
+  const makeCell = (lines, widthPct) => {
+    const tc = xmlDoc.createElementNS(W_NS, "w:tc");
+    const tcPr = xmlDoc.createElementNS(W_NS, "w:tcPr");
+    const tcW = xmlDoc.createElementNS(W_NS, "w:tcW");
+    tcW.setAttribute("w:w", String(widthPct));
+    tcW.setAttribute("w:type", "pct");
+    tcPr.appendChild(tcW);
+    tc.appendChild(tcPr);
+
+    lines.forEach(line => {
+      const p = xmlDoc.createElementNS(W_NS, "w:p");
+      const pPr = xmlDoc.createElementNS(W_NS, "w:pPr");
+      const jc = xmlDoc.createElementNS(W_NS, "w:jc");
+      jc.setAttribute("w:val", "center");
+      pPr.appendChild(jc);
+      const spacing = xmlDoc.createElementNS(W_NS, "w:spacing");
+      spacing.setAttribute("w:before", "0");
+      spacing.setAttribute("w:after", "20");
+      pPr.appendChild(spacing);
+      p.appendChild(pPr);
+
+      const r = xmlDoc.createElementNS(W_NS, "w:r");
+      const rPr = xmlDoc.createElementNS(W_NS, "w:rPr");
+      if (line.bold) rPr.appendChild(xmlDoc.createElementNS(W_NS, "w:b"));
+      if (line.italic) rPr.appendChild(xmlDoc.createElementNS(W_NS, "w:i"));
+      const sz = xmlDoc.createElementNS(W_NS, "w:sz");
+      sz.setAttribute("w:val", String((line.pt || 11) * 2));
+      rPr.appendChild(sz);
+      r.appendChild(rPr);
+
+      const t = xmlDoc.createElementNS(W_NS, "w:t");
+      t.textContent = line.text;
+      r.appendChild(t);
+      p.appendChild(r);
+      tc.appendChild(p);
+    });
+    return tc;
+  };
+
+  tr.appendChild(makeCell([
+    { text: dept, bold: false, pt: 11 },
+    { text: school, bold: true, pt: 11 },
+    { text: official, bold: true, pt: 11 },
+    { text: `(Đề thi có ${pages} trang)`, italic: true, pt: 11 }
+  ], 2350));
+
+  tr.appendChild(makeCell([
+    { text: examTitle, bold: true, pt: 11 },
+    { text: subjectClass, bold: true, pt: 11 },
+    { text: schoolYear, bold: true, pt: 11 },
+    { text: duration, italic: true, pt: 11 },
+    { text: `Mã đề: ${examCode}`, bold: true, pt: 12 }
+  ], 2650));
+
+  tbl.appendChild(tr);
+  return tbl;
+}
+
+function createStudentInfoParagraphXml(xmlDoc) {
+  const p = xmlDoc.createElementNS(W_NS, "w:p");
+  const pPr = xmlDoc.createElementNS(W_NS, "w:pPr");
+  const spacing = xmlDoc.createElementNS(W_NS, "w:spacing");
+  spacing.setAttribute("w:before", "80");
+  spacing.setAttribute("w:after", "100");
+  pPr.appendChild(spacing);
+  p.appendChild(pPr);
+
+  const r = xmlDoc.createElementNS(W_NS, "w:r");
+  const t = xmlDoc.createElementNS(W_NS, "w:t");
+  t.textContent = "Họ và tên thí sinh: ..................................................................... Số báo danh: ..........................";
+  r.appendChild(t);
+  p.appendChild(r);
+  return p;
+}
+
+// ==================== BUILD DYNAMIC FOOTER XML (Trang X/Y - Mã đề XXXX) ====================
+function createFooterXmlString(examCode) {
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:p>
+    <w:pPr><w:jc w:val="center"/></w:pPr>
+    <w:r>
+      <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:i/><w:sz w:val="22"/></w:rPr>
+      <w:t xml:space="preserve">Trang </w:t>
+    </w:r>
+    <w:r><w:fldChar w:fldCharType="begin"/></w:r>
+    <w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>
+    <w:r><w:fldChar w:fldCharType="separate"/></w:r>
+    <w:r>
+      <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:i/><w:sz w:val="22"/></w:rPr>
+      <w:t>1</w:t>
+    </w:r>
+    <w:r><w:fldChar w:fldCharType="end"/></w:r>
+    <w:r>
+      <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:i/><w:sz w:val="22"/></w:rPr>
+      <w:t>/</w:t>
+    </w:r>
+    <w:r><w:fldChar w:fldCharType="begin"/></w:r>
+    <w:r><w:instrText xml:space="preserve"> NUMPAGES </w:instrText></w:r>
+    <w:r><w:fldChar w:fldCharType="separate"/></w:r>
+    <w:r>
+      <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:i/><w:sz w:val="22"/></w:rPr>
+      <w:t>2</w:t>
+    </w:r>
+    <w:r><w:fldChar w:fldCharType="end"/></w:r>
+    <w:r>
+      <w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:sz w:val="22"/></w:rPr>
+      <w:t xml:space="preserve"> - Mã đề ${examCode}</w:t>
+    </w:r>
+  </w:p>
+</w:ftr>`;
+}
+
+// ==================== BUILD OPENXML DOCUMENT FOR EACH EXAM CODE ====================
+function buildShuffledDocxXmlAndFooter(examCode, versionParts) {
+  const xmlDoc = originalDocXml.cloneNode(true);
+  const body = xmlDoc.getElementsByTagNameNS(W_NS, "body")[0];
+  let sectPr = body.getElementsByTagNameNS(W_NS, "sectPr")[0];
+
+  Array.from(body.childNodes).forEach(n => {
+    if (n !== sectPr) body.removeChild(n);
+  });
+
+  if (!sectPr) {
+    sectPr = xmlDoc.createElementNS(W_NS, "w:sectPr");
+    body.appendChild(sectPr);
+  }
+
+  const lrParts = document.getElementById('marginLR').value.split('/').map(s => parseFloat(s.trim()));
+  const tbParts = document.getElementById('marginTB').value.split('/').map(s => parseFloat(s.trim()));
+  const cmToTwips = cm => Math.round((isNaN(cm) ? 1.8 : cm) * 566.929);
+
+  let pgSz = sectPr.getElementsByTagNameNS(W_NS, "pgSz")[0];
+  if (!pgSz) {
+    pgSz = xmlDoc.createElementNS(W_NS, "w:pgSz");
+    sectPr.insertBefore(pgSz, sectPr.firstChild);
+  }
+  pgSz.setAttribute("w:w", "11906");
+  pgSz.setAttribute("w:h", "16838");
+
+  let pgMar = sectPr.getElementsByTagNameNS(W_NS, "pgMar")[0];
+  if (!pgMar) {
+    pgMar = xmlDoc.createElementNS(W_NS, "w:pgMar");
+    sectPr.appendChild(pgMar);
+  }
+  pgMar.setAttribute("w:top", String(cmToTwips(tbParts[0] || 1.8)));
+  pgMar.setAttribute("w:bottom", String(cmToTwips(tbParts[1] || 1.8)));
+  pgMar.setAttribute("w:left", String(cmToTwips(lrParts[0] || 2.0)));
+  pgMar.setAttribute("w:right", String(cmToTwips(lrParts[1] || 1.5)));
+  pgMar.setAttribute("w:footer", "567");
+
+  Array.from(sectPr.getElementsByTagNameNS(W_NS, "footerReference")).forEach(el => sectPr.removeChild(el));
+  const ftrRef = xmlDoc.createElementNS(W_NS, "w:footerReference");
+  ftrRef.setAttribute("w:type", "default");
+  ftrRef.setAttributeNS(R_NS, "r:id", "rIdFooterCustom");
+  sectPr.insertBefore(ftrRef, sectPr.firstChild);
+
+  const appendBeforeSect = (node) => {
+    const imported = xmlDoc.importNode(node, true);
+    applyBGDFormatting(xmlDoc, imported);
+    body.insertBefore(imported, sectPr);
+  };
+
+  // 1. Header
+  if (document.getElementById('overrideHeader').checked || parsedExam.headerNodes.length === 0) {
+    const stdTbl = createStandardHeaderTableXml(xmlDoc, examCode);
+    applyBGDFormatting(xmlDoc, stdTbl);
+    body.insertBefore(stdTbl, sectPr);
+
+    const stdInfo = createStudentInfoParagraphXml(xmlDoc);
+    applyBGDFormatting(xmlDoc, stdInfo);
+    body.insertBefore(stdInfo, sectPr);
+  } else {
+    for (let hNode of parsedExam.headerNodes) {
+      const clone = hNode.cloneNode(true);
+      replaceExamCodeInNode(clone, examCode);
+      appendBeforeSect(clone);
+    }
+  }
+
+  // 2. Parts
+  const partOrder = ['P1', 'P2', 'P3', 'P4'];
+  for (let pKey of partOrder) {
+    const qs = versionParts[pKey];
+    if (!qs || qs.length === 0) continue;
+
+    for (let ph of parsedExam.parts[pKey].headerNodes) {
+      appendBeforeSect(ph);
+    }
+
+    qs.forEach((q, idx) => {
+      const qNum = idx + 1;
+      q.stemNodes.forEach((sNode, sIdx) => {
+        const clone = sNode.cloneNode(true);
+        if (sIdx === 0) renumberQuestionHeading(xmlDoc, clone, qNum);
+        if (pKey === 'P3' && document.getElementById('enforceFont').checked) {
+          stripShortAnswerTag(clone);
+        }
+        appendBeforeSect(clone);
+      });
+
+      if (pKey === 'P1') appendMcqOptions(xmlDoc, body, sectPr, q.options);
+      else if (pKey === 'P2') appendTrueFalseOptions(xmlDoc, body, sectPr, q.options);
+    });
+  }
+
+  // 3. Footer
+  if (parsedExam.footerNodes.length > 0) {
+    for (let fNode of parsedExam.footerNodes) appendBeforeSect(fNode);
+  } else {
+    const pEnd = xmlDoc.createElementNS(W_NS, "w:p");
+    const pPr = xmlDoc.createElementNS(W_NS, "w:pPr");
+    const jc = xmlDoc.createElementNS(W_NS, "w:jc");
+    jc.setAttribute("w:val", "center");
+    pPr.appendChild(jc);
+    pEnd.appendChild(pPr);
+    pEnd.appendChild(createBoldLabelRun(xmlDoc, "---------- HẾT ----------"));
+    applyBGDFormatting(xmlDoc, pEnd);
+    body.insertBefore(pEnd, sectPr);
+  }
+
+  const serializer = new XMLSerializer();
+  return {
+    documentXml: serializer.serializeToString(xmlDoc),
+    footerXml: createFooterXmlString(examCode)
+  };
+}
+
+function replaceExamCodeInNode(node, newCode) {
+  const tNodes = node.getElementsByTagNameNS(W_NS, 't');
+  for (let t of tNodes) {
+    if (/Mã\s*đề\s*[:\.]?\s*\d+/i.test(t.textContent)) {
+      t.textContent = t.textContent.replace(/(Mã\s*đề\s*[:\.]?\s*)\d+/i, `$1${newCode}`);
+    } else if (/Mã\s*đề\s*[:\.]?\s*\.\.\./i.test(t.textContent)) {
+      t.textContent = t.textContent.replace(/(Mã\s*đề\s*[:\.]?\s*)\.\.\./i, `$1${newCode}`);
+    }
+  }
+}
+
+function renumberQuestionHeading(xmlDoc, pNode, newNum) {
+  const runs = Array.from(pNode.getElementsByTagNameNS(W_NS, 'r'));
+  for (let r of runs) {
+    const tNodes = r.getElementsByTagNameNS(W_NS, 't');
+    for (let t of tNodes) {
+      if (/^(Câu|Bài)\s*\d+/i.test(t.textContent.trim())) {
+        t.textContent = t.textContent.replace(/^(\s*(?:Câu|Bài)\s*)\d+/i, `$1${newNum}`);
+        return;
+      }
+    }
+  }
+}
+
+function stripShortAnswerTag(pNode) {
+  const tNodes = pNode.getElementsByTagNameNS(W_NS, 't');
+  for (let t of tNodes) {
+    t.textContent = t.textContent.replace(/\s*\[ĐS\s*:\s*[^\]]+\]/gi, '');
+  }
+}
+
+function appendMcqOptions(xmlDoc, body, sectPr, options) {
+  const stripAns = document.getElementById('enforceFont').checked;
+  const maxLen = Math.max(...options.map(o => o.inlineRuns.map(r => getNodeText(r)).join('').trim().length));
+
+  if (maxLen <= 18 && options.every(o => o.extraNodes.length === 0)) {
+    const p = xmlDoc.createElementNS(W_NS, "w:p");
+    options.forEach((opt, idx) => {
+      p.appendChild(createBoldLabelRun(xmlDoc, `${opt.newLetter}. `));
+      opt.inlineRuns.forEach(r => {
+        const imp = xmlDoc.importNode(r, true);
+        if (stripAns) cleanRunHighlight(imp);
+        p.appendChild(imp);
+      });
+      if (idx < options.length - 1) {
+        const rTab = xmlDoc.createElementNS(W_NS, "w:r");
+        rTab.appendChild(xmlDoc.createElementNS(W_NS, "w:tab"));
+        rTab.appendChild(xmlDoc.createElementNS(W_NS, "w:tab"));
+        p.appendChild(rTab);
+      }
+    });
+    applyBGDFormatting(xmlDoc, p);
+    body.insertBefore(p, sectPr);
+  } else {
+    options.forEach(opt => {
+      const p = xmlDoc.createElementNS(W_NS, "w:p");
+      p.appendChild(createBoldLabelRun(xmlDoc, `${opt.newLetter}. `));
+      opt.inlineRuns.forEach(r => {
+        const imp = xmlDoc.importNode(r, true);
+        if (stripAns) cleanRunHighlight(imp);
+        p.appendChild(imp);
+      });
+      applyBGDFormatting(xmlDoc, p);
+      body.insertBefore(p, sectPr);
+      opt.extraNodes.forEach(en => {
+        const impEn = xmlDoc.importNode(en, true);
+        applyBGDFormatting(xmlDoc, impEn);
+        body.insertBefore(impEn, sectPr);
+      });
+    });
+  }
+}
+
+function appendTrueFalseOptions(xmlDoc, body, sectPr, options) {
+  const stripAns = document.getElementById('enforceFont').checked;
+  options.forEach(opt => {
+    const p = xmlDoc.createElementNS(W_NS, "w:p");
+    p.appendChild(createBoldLabelRun(xmlDoc, `${opt.newLetter}) `));
+    opt.inlineRuns.forEach(r => {
+      const imp = xmlDoc.importNode(r, true);
+      if (stripAns) cleanRunHighlight(imp);
+      p.appendChild(imp);
+    });
+    applyBGDFormatting(xmlDoc, p);
+    body.insertBefore(p, sectPr);
+    opt.extraNodes.forEach(en => {
+      const impEn = xmlDoc.importNode(en, true);
+      applyBGDFormatting(xmlDoc, impEn);
+      body.insertBefore(impEn, sectPr);
+    });
+  });
+}
+
+function createBoldLabelRun(xmlDoc, text) {
+  const r = xmlDoc.createElementNS(W_NS, "w:r");
+  const rPr = xmlDoc.createElementNS(W_NS, "w:rPr");
+  rPr.appendChild(xmlDoc.createElementNS(W_NS, "w:b"));
+  r.appendChild(rPr);
+  const t = xmlDoc.createElementNS(W_NS, "w:t");
+  t.setAttribute("xml:space", "preserve");
+  t.textContent = text;
+  r.appendChild(t);
+  return r;
+}
+
+function cleanRunHighlight(runNode) {
+  const rPr = runNode.getElementsByTagNameNS(W_NS, 'rPr')[0];
+  if (!rPr) return;
+  const u = rPr.getElementsByTagNameNS(W_NS, 'u')[0];
+  if (u) rPr.removeChild(u);
+  const color = rPr.getElementsByTagNameNS(W_NS, 'color')[0];
+  if (color) rPr.removeChild(color);
+  const hl = rPr.getElementsByTagNameNS(W_NS, 'highlight')[0];
+  if (hl) rPr.removeChild(hl);
+}
+
+function isInsideMathNode(node) {
+  let p = node.parentNode;
+  while (p) {
+    if (p.namespaceURI === M_NS) return true;
+    p = p.parentNode;
+  }
+  return false;
+}
+
+function applyBGDFormatting(xmlDoc, rootNode) {
+  if (!document.getElementById('enforceFont').checked) return;
+  const targetPt = parseFloat(document.getElementById('fontSize').value) || 12;
+  const halfPts = String(Math.round(targetPt * 2));
+
+  const paragraphs = rootNode.localName === 'p' ? [rootNode] : Array.from(rootNode.getElementsByTagNameNS(W_NS, 'p'));
+  for (let p of paragraphs) {
+    let pPr = p.getElementsByTagNameNS(W_NS, 'pPr')[0];
+    if (!pPr) {
+      pPr = xmlDoc.createElementNS(W_NS, 'w:pPr');
+      p.insertBefore(pPr, p.firstChild);
+    }
+    let spacing = pPr.getElementsByTagNameNS(W_NS, 'spacing')[0];
+    if (!spacing) {
+      spacing = xmlDoc.createElementNS(W_NS, 'w:spacing');
+      pPr.appendChild(spacing);
+    }
+    if (!spacing.getAttribute('w:line')) {
+      spacing.setAttribute('w:line', '276');
+      spacing.setAttribute('w:lineRule', 'auto');
+    }
+  }
+
+  const runs = Array.from(rootNode.getElementsByTagNameNS(W_NS, 'r'));
+  for (let r of runs) {
+    // CRITICAL: Never overwrite Cambria Math font inside <m:oMath> equations!
+    if (isInsideMathNode(r)) continue;
+
+    let rPr = r.getElementsByTagNameNS(W_NS, 'rPr')[0];
+    if (!rPr) {
+      rPr = xmlDoc.createElementNS(W_NS, 'w:rPr');
+      r.insertBefore(rPr, r.firstChild);
+    }
+    let rFonts = rPr.getElementsByTagNameNS(W_NS, 'rFonts')[0];
+    if (!rFonts) {
+      rFonts = xmlDoc.createElementNS(W_NS, 'w:rFonts');
+      rPr.insertBefore(rFonts, rPr.firstChild);
+    }
+    rFonts.setAttribute('w:ascii', 'Times New Roman');
+    rFonts.setAttribute('w:hAnsi', 'Times New Roman');
+    rFonts.setAttribute('w:cs', 'Times New Roman');
+
+    let sz = rPr.getElementsByTagNameNS(W_NS, 'sz')[0];
+    if (!sz) {
+      sz = xmlDoc.createElementNS(W_NS, 'w:sz');
+      rPr.appendChild(sz);
+      sz.setAttribute('w:val', halfPts);
+    }
+    let szCs = rPr.getElementsByTagNameNS(W_NS, 'szCs')[0];
+    if (!szCs) {
+      szCs = xmlDoc.createElementNS(W_NS, 'w:szCs');
+      rPr.appendChild(szCs);
+      szCs.setAttribute('w:val', halfPts);
+    }
+  }
+}
+
+// ==================== A4 PREVIEW & ANSWER TABLE ====================
+function renderA4Preview() {
+  const idx = parseInt(document.getElementById('previewCodeSelect').value) || 0;
+  const ver = generatedVersions[idx];
+  if (!ver) return;
+
+  const page = document.getElementById('a4Content');
+  const lrParts = document.getElementById('marginLR').value.split('/').map(s => s.trim());
+  const tbParts = document.getElementById('marginTB').value.split('/').map(s => s.trim());
+  const fSize = document.getElementById('fontSize').value;
+  const totalPages = document.getElementById('hdrPages').value.trim() || '02';
+
+  page.style.padding = `${tbParts[0] || 1.8}cm ${lrParts[1] || 1.5}cm ${tbParts[1] || 1.8}cm ${lrParts[0] || 2.0}cm`;
+  page.style.fontSize = `${fSize}pt`;
+
+  const parser = new DOMParser();
+  const xmlDoc = parser.parseFromString(ver.xmlString, "application/xml");
+  const body = xmlDoc.getElementsByTagNameNS(W_NS, "body")[0];
+  const nodes = Array.from(body.childNodes).filter(n => n.nodeType === 1 && n.localName !== 'sectPr');
+
+  const bodyContainer = document.getElementById('a4BodyContent');
+  bodyContainer.innerHTML = xmlNodesToHtml(nodes);
+  triggerKatexRender(bodyContainer);
+
+  document.getElementById('a4FooterContent').innerHTML = `<i>Trang 1/${parseInt(totalPages, 10) || totalPages}</i> - <b>Mã đề ${ver.code}</b>`;
+}
+
+function renderAnswerTable() {
+  if (!generatedVersions.length) return;
+  const container = document.getElementById('answerTableContainer');
+  let html = '';
+
+  const p1Len = generatedVersions[0].answerKey.P1.length;
+  if (p1Len > 0) {
+    html += `<h4 style="color:var(--primary);margin:10px 0 6px;">PHẦN I. Đáp án Trắc nghiệm nhiều phương án lựa chọn</h4>`;
+    html += `<table class="ans-table"><thead><tr><th>Câu \\ Mã đề</th>`;
+    generatedVersions.forEach(v => html += `<th>Mã ${v.code}</th>`);
+    html += `</tr></thead><tbody>`;
+    for (let i = 0; i < p1Len; i++) {
+      html += `<tr><td><b>Câu ${i + 1}</b></td>`;
+      generatedVersions.forEach(v => html += `<td><b>${v.answerKey.P1[i]?.ans || '-'}</b></td>`);
+      html += `</tr>`;
+    }
+    html += `</tbody></table>`;
+  }
+
+  const p2Len = generatedVersions[0].answerKey.P2.length;
+  if (p2Len > 0) {
+    html += `<h4 style="color:var(--accent);margin:16px 0 6px;">PHẦN II. Đáp án Trắc nghiệm Đúng / Sai</h4>`;
+    html += `<table class="ans-table"><thead><tr><th>Câu \\ Mã đề</th>`;
+    generatedVersions.forEach(v => html += `<th>Mã ${v.code}</th>`);
+    html += `</tr></thead><tbody>`;
+    for (let i = 0; i < p2Len; i++) {
+      html += `<tr><td><b>Câu ${i + 1}</b></td>`;
+      generatedVersions.forEach(v => html += `<td>${v.answerKey.P2[i]?.ans || '-'}</td>`);
+      html += `</tr>`;
+    }
+    html += `</tbody></table>`;
+  }
+
+  const p3Len = generatedVersions[0].answerKey.P3.length;
+  if (p3Len > 0) {
+    html += `<h4 style="color:var(--warning);margin:16px 0 6px;">PHẦN III. Đáp án Trắc nghiệm Trả lời ngắn</h4>`;
+    html += `<table class="ans-table"><thead><tr><th>Câu \\ Mã đề</th>`;
+    generatedVersions.forEach(v => html += `<th>Mã ${v.code}</th>`);
+    html += `</tr></thead><tbody>`;
+    for (let i = 0; i < p3Len; i++) {
+      html += `<tr><td><b>Câu ${i + 1}</b></td>`;
+      generatedVersions.forEach(v => html += `<td><b>${v.answerKey.P3[i]?.ans || '-'}</b></td>`);
+      html += `</tr>`;
+    }
+    html += `</tbody></table>`;
+  }
+
+  container.innerHTML = html;
+}
+
+// ==================== EXPORT WORD (.DOCX) WITH FOOTER & ZIP ====================
+async function buildDocxBlobFromVersion(ver) {
+  if (originalZip) {
+    const newZip = new JSZip();
+    const promises = [];
+
+    originalZip.forEach((relPath, fileObj) => {
+      if (relPath === "word/document.xml") {
+        newZip.file(relPath, ver.xmlString);
+      } else if (relPath === "[Content_Types].xml") {
+        promises.push(fileObj.async("string").then(ct => {
+          if (!ct.includes("footerCustom.xml")) {
+            ct = ct.replace("</Types>", `<Override PartName="/word/footerCustom.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>`);
+          }
+          newZip.file(relPath, ct);
+        }));
+      } else if (relPath === "word/_rels/document.xml.rels") {
+        promises.push(fileObj.async("string").then(rels => {
+          if (!rels.includes("rIdFooterCustom")) {
+            rels = rels.replace("</Relationships>", `<Relationship Id="rIdFooterCustom" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footerCustom.xml"/></Relationships>`);
+          }
+          newZip.file(relPath, rels);
+        }));
+      } else if (!fileObj.dir) {
+        promises.push(fileObj.async("uint8array").then(data => newZip.file(relPath, data)));
+      }
+    });
+
+    await Promise.all(promises);
+    newZip.file("word/footerCustom.xml", ver.footerXmlString);
+    return await newZip.generateAsync({ type: "blob" });
+  } else {
+    const zip = new JSZip();
+    zip.file("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+  <Override PartName="/word/footerCustom.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>
+</Types>`);
+    zip.file("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`);
+    zip.file("word/_rels/document.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rIdFooterCustom" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footerCustom.xml"/>
+</Relationships>`);
+    zip.file("word/document.xml", ver.xmlString);
+    zip.file("word/footerCustom.xml", ver.footerXmlString);
+    return await zip.generateAsync({ type: "blob" });
+  }
+}
+
+async function downloadSingleDocx() {
+  const idx = parseInt(document.getElementById('previewCodeSelect').value) || 0;
+  const ver = generatedVersions[idx];
+  if (!ver) return;
+  const blob = await buildDocxBlobFromVersion(ver);
+  triggerDownload(blob, `De_Toan_Ma_${ver.code}.docx`);
+}
+
+async function exportAllWordZip() {
+  if (!generatedVersions.length) return;
+  log("Đang đóng gói trọn bộ đề Word (.docx) và file Đáp án...");
+  const masterZip = new JSZip();
+  for (let ver of generatedVersions) {
+    const docxBlob = await buildDocxBlobFromVersion(ver);
+    masterZip.file(`De_Toan_Ma_${ver.code}.docx`, docxBlob);
+  }
+  const ansBlob = buildAnswerHtmlDocBlob();
+  masterZip.file(`Bang_Dap_An_Tong_Hop.doc`, ansBlob);
+
+  const zipBlob = await masterZip.generateAsync({ type: "blob" });
+  triggerDownload(zipBlob, `Bo_De_Toan_THPT_TranVanDu_${generatedVersions.length}_Ma.zip`);
+  log("🎉 Đã xuất trọn bộ file ZIP thành công!");
+}
+
+function buildAnswerHtmlDocBlob() {
+  const tableHtml = document.getElementById('answerTableContainer').innerHTML;
+  const school = document.getElementById('hdrSchool').value;
+  const examTitle = document.getElementById('hdrExamTitle').value;
+  const schoolYear = document.getElementById('hdrSchoolYear').value;
+  const fullHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><meta charset='utf-8'><style>
+    body { font-family: 'Times New Roman', serif; font-size: 12pt; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 14px; }
+    th, td { border: 1px solid #000; padding: 5px 8px; text-align: center; }
+    th { background: #e2e8f0; }
+  </style></head>
+  <body>
+    <h3 style="text-align:center;margin:2px 0;">${school} — ${examTitle} (${schoolYear})</h3>
+    <h2 style="text-align:center;margin:4px 0 12px;">BẢNG ĐÁP ÁN TỔNG HỢP CÁC MÃ ĐỀ MÔN TOÁN</h2>
+    ${tableHtml}
+  </body></html>`;
+  return new Blob(['\ufeff', fullHtml], { type: 'application/msword' });
+}
+
+function downloadAnswerWord() {
+  const blob = buildAnswerHtmlDocBlob();
+  triggerDownload(blob, `Bang_Dap_An_Tong_Hop.doc`);
+}
+
+function printCurrentPreview() {
+  switchTab('tabPreview', document.querySelectorAll('.tab')[1]);
+  setTimeout(() => window.print(), 200);
+}
+
+function triggerDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
